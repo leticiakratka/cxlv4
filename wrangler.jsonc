@@ -7,8 +7,10 @@
   // Substituiu o Worker "cxlv4" em 25/10/2026.
   "name": "caixa",
   "compatibility_date": "2026-08-11",
+  "main": "_worker.js",
   "assets": {
-    "directory": "./"
+    "directory": "./",
+    "binding": "ASSETS"
   },
   "routes": [
     {

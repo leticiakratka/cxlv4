@@ -46,6 +46,17 @@
     <link rel="stylesheet" href="/style.css?v=160507">
 
     <link rel="preload" as="image" href="/img/mockup-preco4.webp" fetchpriority="high">
+
+    <!-- Rastreador do sistema de gestao (gestao.leticiakratka.com.br): visitas, cliques,
+         checkout e testes A/B desta pagina (cadastrada como "Caixa Livre - World"). So conta visita com sinal de pessoa e ignora robo. -->
+    <script src="https://gestao.leticiakratka.com.br/tracker.js" data-page="5b9bebd5-5366-4a49-ae62-7fd101867519" defer></script>
+    <!-- Anti-piscada do teste A/B: esconde headline e sub-headline (data-lck-headline /
+         data-lck-subheadline no hero) ate o rastreador aplicar a variante, no maximo 1,5 s.
+         Assim quem cai na versao B/C nao ve o titulo original trocando. Robo nao esconde. -->
+    <style>.lck-wait [data-lck-headline],.lck-wait [data-lck-subheadline]{visibility:hidden}</style>
+    <script>
+        if(!(navigator.webdriver||/bot|crawler|spider|crawling|headless|lighthouse|facebookexternalhit|facebot|meta-externalagent|meta-externalfetcher|preview|prerender/i.test(navigator.userAgent||''))){document.documentElement.classList.add('lck-wait');setTimeout(function(){document.documentElement.classList.remove('lck-wait')},1500);}
+    </script>
 </head>
 
 <body data-versao="world">
@@ -76,11 +87,11 @@
             <div>
                 <div class="logo">CAIXA LIVRE 2.0</div>
 
-                <h1>Organize a sua vida financeira em apenas <span class="it">30 minutos por semana.</span></h1>
+                <h1 data-lck-headline>Organize a sua vida financeira em apenas <span class="it">30 minutos por semana.</span></h1>
 
-                <p class="txt">Acesse ferramentas prontas para <span class="nowrap">COPIAR E COLAR</span>.<br>Pare de gastar tudo que ganha todo mês e <b>tenha clareza total dos seus números.</b></p>
+                <p class="txt" data-lck-subheadline>Acesse ferramentas prontas para <span class="nowrap">COPIAR E COLAR</span>.<br>Pare de gastar tudo que ganha todo mês e <b>tenha clareza total dos seus números.</b></p>
 
-                <div class="hero-prova">Mais de 2.500 pessoas já organizam a vida financeira com o Caixa Livre 2.0</div>
+                <div class="hero-prova">Mais de 3.000 pessoas já organizam a vida financeira com o Caixa Livre 2.0</div>
 
                 <div class="hero-acao">
                     <a class="btn" href="#preco">QUERO ORGANIZAR MINHA VIDA FINANCEIRA</a>
@@ -360,7 +371,7 @@
     <!-- ============ 9. PROVA SOCIAL ============ -->
     <section class="sec sec--esc">
         <div class="w">
-            <h2 class="wn mb2"><span class="it">Não é promessa, é o que já aconteceu.</span><br>Mais de 2.500 pessoas já estão usando o Caixa Livre 2.0.</h2>
+            <h2 class="wn mb2"><span class="it">Não é promessa, é o que já aconteceu.</span><br>Mais de 3.000 pessoas já estão usando o Caixa Livre 2.0.</h2>
 
             <div class="carro carro--depo">
                 <button class="carro-nav carro-nav--prev" type="button" data-carro="depo" data-dir="-1" aria-label="Ver depoimento anterior">
@@ -619,7 +630,7 @@
       /* Rastreamento ate o checkout da Eduzz.
          1) UTMs da url de entrada ficam no localStorage: quem chega pelo anuncio, sai
             e volta direto continua creditado ao anuncio (antes so valia na mesma url).
-         2) utm_term leva fbp~fbc~sid: e o UNICO campo que o webhook novo da Eduzz devolve
+         2) utm_term leva versao~sid~fbp~fbc: e o UNICO campo que o webhook novo da Eduzz devolve
             e que as campanhas nao usam. O Worker da CAPI le isso na venda e monta o
             Purchase com fbp/fbc/external_id (e IP/UA via o InitiateCheckout com o mesmo fbp).
          O _fbp so existe depois que o Pixel sobe, por isso roda com um atraso e de novo no
@@ -650,8 +661,18 @@
         ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) {
           if (dados[k]) p.push(k + '=' + encodeURIComponent(dados[k]));
         });
-        /* utm_term original e descartado de proposito: o campo vira o veiculo do rastreio */
-        p.push('utm_term=' + encodeURIComponent(cookie('_fbp') + '~' + fbc() + '~' + sid()));
+        /* utm_term original e descartado de proposito: o campo vira o veiculo do rastreio.
+           ORDEM: versao~sid~fbp~fbc. Campos pequenos na frente, grandes atras: o Eduzz corta
+           o utm_term em 255 chars e o FBC moderno (~170 chars) comeria sid e versao se
+           fosse na frente. O worker da CAPI detecta a ordem pelo prefixo `fb.`. */
+        /* Versao = codigo sorteado pelo sistema de gestao (LCK.versao, ex: d106376c-B), senao
+           a venda nao entra no teste. Sem teste ativo (ou antes da atribuicao chegar), vai
+           lp_world, no mesmo padrao do lp_b e do lp_c, pra venda em dolar desta pagina ficar
+           separada das demais no painel da CAPI. */
+        var versao = '';
+        try { versao = (window.LCK && window.LCK.versao) || ''; } catch (e) { versao = ''; }
+        if (!versao) versao = 'lp_world';
+        p.push('utm_term=' + encodeURIComponent(versao + '~' + sid() + '~' + cookie('_fbp') + '~' + fbc()));
         return p.join('&');
       }
       var links = document.querySelectorAll('a[href*="chk.eduzz.com"]');
