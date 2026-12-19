@@ -189,8 +189,6 @@ footer a{color:var(--gold2)}
 @media(prefers-reduced-motion:reduce){.btn{animation:none}}
 </style>
 <script>
-/* Marca a versão da página no utm_term (versao~sid~fbp~fbc): o painel da CAPI separa as vendas por versão. */
-window.LCK=window.LCK||{};window.LCK.versao='cxl3';
 /* GTM-N9GCCZSW (infoproduto), igual a página no ar: sobe só depois do load (não disputa o LCP),
    não roda pra robô e só roda no domínio de produção, então teste local não suja os dados. */
 window.addEventListener('load',function(){
@@ -199,15 +197,18 @@ window.addEventListener('load',function(){
   (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-N9GCCZSW');
 });
 </script>
-<!-- PENDENTE: rastreador do sistema de gestão precisa de um data-page novo cadastrado em gestao.leticiakratka.com.br:
-<script src="https://gestao.leticiakratka.com.br/tracker.js" data-page="ID_DA_PAGINA" defer></script> -->
+<!-- Rastreador do sistema de gestão: visitas, cliques, checkout e testes A/B -->
+<script src="https://gestao.leticiakratka.com.br/tracker.js" data-page="8f60758e-1bea-4c68-8787-6e53f85dc2d1" defer></script>
+<!-- Anti-piscada do teste A/B: segura título e subtítulo até o rastreador responder, no máximo 1,5 s -->
+<style>.lck-wait [data-lck-headline],.lck-wait [data-lck-subheadline]{visibility:hidden}</style>
+<script>if(!(navigator.webdriver||/bot|crawler|spider|crawling|headless|lighthouse|facebookexternalhit|facebot|meta-externalagent|meta-externalfetcher|preview|prerender/i.test(navigator.userAgent||''))){document.documentElement.classList.add('lck-wait');setTimeout(function(){document.documentElement.classList.remove('lck-wait')},1500);}</script>
 </head><body>
 
 <!-- 01 HERO -->
 <section class="hero"><div class="col">
   <span class="eyebrow">Caixa Livre</span>
-  <h1>A ferramenta com inteligência artificial que te mostra exatamente como <em>guardar mais dinheiro</em></h1>
-  <p class="sub">Em apenas <b>30 minutos</b> você tem um <b>diagnóstico completo</b> e um <b>plano de ação</b> para a sua vida financeira.</p>
+  <h1 data-lck-headline>A ferramenta com inteligência artificial que te mostra exatamente como <em>guardar mais dinheiro</em></h1>
+  <p class="sub" data-lck-subheadline>Em apenas <b>30 minutos</b> você tem um <b>diagnóstico completo</b> e um <b>plano de ação</b> para a sua vida financeira.</p>
   <div class="trio"><img src="/assets/hero-aba-saidas.webp" srcset="/assets/hero-aba-saidas-300.webp 300w, /assets/hero-aba-saidas.webp 600w" sizes="(max-width:820px) 30vw, 230px" width="600" height="372" alt="Planilha do Caixa Livre com os gastos do mês lançados" decoding="async"><img src="/assets/hero-clara-analise.webp" srcset="/assets/hero-clara-analise-300.webp 300w, /assets/hero-clara-analise.webp 600w" sizes="(max-width:820px) 30vw, 230px" width="600" height="1301" alt="Clara, a IA do Caixa Livre, analisando os gastos" fetchpriority="high"><img src="/assets/hero-analise-mes.webp" srcset="/assets/hero-analise-mes-300.webp 300w, /assets/hero-analise-mes.webp 600w" sizes="(max-width:820px) 30vw, 230px" width="600" height="512" alt="Análise do mês com orçamento e realizado" decoding="async"></div>
   <a class="btn" href="#oferta">Quero o meu diagnóstico agora</a>
   <div class="badges3"><span>ACESSO IMEDIATO</span><span>7 DIAS DE GARANTIA</span><span>DIAGNÓSTICO EM 30 MIN</span></div>
@@ -314,7 +315,7 @@ window.addEventListener('load',function(){
     <p class="acesso">ACESSO IMEDIATO</p>
     <div class="price"><small>12x de</small> R$15,20</div>
     <p class="avista">ou R$147 à vista</p>
-    <a class="btn" href="https://chk.eduzz.com/4rd6sd34">Quero Acessar o Caixa Livre</a>
+    <a class="btn" href="https://chk.eduzz.com/4rd6sd34" data-lck-checkout data-lck-button="Comprar na oferta">Quero Acessar o Caixa Livre</a>
     <div class="selos"><span>🔒 Compra 100% segura</span><span>💳 Pix ou cartão</span><span>⚡ Acesso imediato</span><span>✅ Pagamento único</span></div>
   </div>
 </div></section>
@@ -327,7 +328,7 @@ window.addEventListener('load',function(){
     <div class="op op2"><b>OPÇÃO 2</b><p>Investir R$147 e finalmente ter acesso ao diagnóstico financeiro da sua vida em apenas 30 minutos e conseguir sobrar dinheiro todo mês.</p></div>
   </div>
   <p class="sei">Eu sei, e você também sabe: a opção 2 é a mais inteligente e é a que você mais precisa.</p>
-  <div class="cta"><a class="btn" href="https://chk.eduzz.com/4rd6sd34">Garantir meu acesso agora</a></div>
+  <div class="cta"><a class="btn" href="https://chk.eduzz.com/4rd6sd34" data-lck-checkout data-lck-button="Comprar nas duas opções">Garantir meu acesso agora</a></div>
 </div></section>
 
 <!-- 11 GARANTIA DUPLA -->
@@ -373,6 +374,7 @@ window.addEventListener('load',function(){
   function fbc(){var c=cookie('_fbc');if(c)return c;return dados.fbclid?'fb.1.'+Date.now()+'.'+dados.fbclid:'';}
   function query(){var p=[];['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){if(dados[k])p.push(k+'='+encodeURIComponent(dados[k]));});
     var versao='';try{versao=(window.LCK&&window.LCK.versao)||'';}catch(e){}
+    versao=versao||'cxl3'; /* sem teste A/B ativo, a venda sai marcada como cxl3 */
     p.push('utm_term='+encodeURIComponent(versao+'~'+sid()+'~'+cookie('_fbp')+'~'+fbc()));return p.join('&');}
   var links=document.querySelectorAll('a[href*="chk.eduzz.com"]');
   links.forEach(function(a){a.setAttribute('data-checkout-base',a.getAttribute('href'));});
