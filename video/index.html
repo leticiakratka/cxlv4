@@ -203,17 +203,17 @@ window.addEventListener('load',function(){
 .vsl{background:var(--creme2);padding:28px 0 48px;text-align:center}
 .vsl .eyebrow{display:inline-block;margin-bottom:14px}
 .vsl h1{max-width:760px;margin:0 auto 20px}
-.vsl-box{position:relative;width:min(340px,82vw,max(230px,calc((100svh - 300px)*.482)));margin:0 auto;cursor:pointer}
+.vsl-box{position:relative;width:min(340px,82vw,max(200px,calc((100svh - 370px)*.482)));margin:0 auto;cursor:pointer}
 .vsl-box video{display:block;width:100%;aspect-ratio:602/1248;border-radius:13.5% / 6.5%;clip-path:inset(0 round 13.5% / 6.5%);box-shadow:0 40px 70px #0000002e;background:transparent}
 .vsl-play{position:absolute;inset:auto 0 18% 0;display:flex;align-items:center;justify-content:center;transition:opacity .3s}
 .vsl-play span{width:84px;height:84px;border-radius:50%;background:#ffffffe6;box-shadow:0 10px 30px #0000004d;display:flex;align-items:center;justify-content:center}
 .vsl-play span:before{content:"";border-left:26px solid var(--verde,#2b331f);border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:7px}
 .vsl.tocando .vsl-play{opacity:0;pointer-events:none}
-.vsl-bar{width:min(340px,82vw);height:4px;margin:18px auto 0;background:#00000014;border-radius:4px;overflow:hidden}
-.vsl-bar i{display:block;height:100%;width:0;background:var(--gold,#c9a227);transition:width .25s linear}
-.vsl .btn{margin-top:22px}
-.vsl .btn[disabled]{opacity:.6;animation:none;cursor:default}
-.vsl-hint{font-size:13px;opacity:.7;margin-top:10px}
+.vsl-seta{display:block;width:fit-content;margin:18px auto 0;font-size:34px;line-height:1;color:var(--gold,#c9a227);text-decoration:none;pointer-events:none;animation:vslPula 1.6s ease-in-out infinite}
+.vsl-seta.ok{pointer-events:auto;cursor:pointer}
+@keyframes vslPula{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+@media(prefers-reduced-motion:reduce){.vsl-seta{animation:none}}
+.vsl-hint{font-size:14px;opacity:.75;margin-top:8px}
 #resto[hidden]{display:none}
 @media(max-width:820px){.vsl{padding:28px 0 40px}.vsl h1{margin-bottom:20px}}
 </style>
@@ -227,9 +227,8 @@ window.addEventListener('load',function(){
     <video id="vslVideo" src="/assets/video-clara-narrado.mp4" poster="/assets/video-poster.webp" width="602" height="1248" playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-label="Clara, a assistente do Caixa Livre, mostrando como analisa os gastos do mês"></video>
     <div class="vsl-play" aria-hidden="true"><span></span></div>
   </div>
-  <div class="vsl-bar"><i id="vslBar"></i></div>
-  <button class="btn" id="vslBtn" type="button">▶ Assistir o vídeo com som</button>
-  <p class="vsl-hint" id="vslHint">Menos de 1 minuto. Liga o som 🔊</p>
+  <a class="vsl-seta" id="vslSeta" href="#resto" aria-label="Continuar para o restante da página">↓</a>
+  <p class="vsl-hint" id="vslHint">O restante da página aparecerá em breve</p>
 </div></section>
 
 <div id="resto" hidden>
@@ -358,9 +357,6 @@ window.addEventListener('load',function(){
   </div>
 </div></section>
 
-</div><!-- /resto -->
-<noscript><style>#resto{display:block!important}</style></noscript>
-
 <!-- RODAPÉ -->
 <footer><div class="wrap">
   <div class="logo">CAIXA LIVRE</div>
@@ -368,6 +364,8 @@ window.addEventListener('load',function(){
   <p>LK APOIO ADMINISTRATIVO | CNPJ: 42.091.414/0001-13<br>Copyright © 2026 Todos os Direitos Reservados.</p>
   <p><a href="https://privacidade.leticiakratka.com.br/" target="_blank" rel="noopener">Política de Privacidade</a></p>
 </div></footer>
+</div><!-- /resto -->
+<noscript><style>#resto{display:block!important}</style></noscript>
 <script>
 /* UTMs e rastreio até o checkout da Eduzz: mesma lógica da página no ar (lck-v4).
    utm_term vira o veículo versao~sid~fbp~fbc que o Worker da CAPI lê na venda. */
@@ -391,26 +389,26 @@ window.addEventListener('load',function(){
 })();
 /* Âncoras rolam sem mudar a URL: mudar o hash dispara gtm.historyChange e o Pixel conta PageView falso. */
 document.querySelectorAll('a[href^="#"]').forEach(function(l){l.addEventListener('click',function(e){var a=document.getElementById(this.getAttribute('href').slice(1));if(!a)return;e.preventDefault();a.scrollIntoView({behavior:'smooth'});});});
-/* VSL: o resto da página só aparece quando o vídeo termina.
+/* VSL: um toque dá o play e o vídeo vai até o fim (sem pausa, sem barra).
+   O resto da página e o rodapé só aparecem quando o vídeo termina.
    Robô, quem já assistiu antes (localStorage) ou vídeo com erro vê tudo direto. */
 (function(){
-  var v=document.getElementById('vslVideo'),box=document.getElementById('vslBox'),btn=document.getElementById('vslBtn'),
-      bar=document.getElementById('vslBar'),hint=document.getElementById('vslHint'),sec=document.getElementById('vsl'),resto=document.getElementById('resto');
+  var v=document.getElementById('vslVideo'),box=document.getElementById('vslBox'),seta=document.getElementById('vslSeta'),
+      hint=document.getElementById('vslHint'),sec=document.getElementById('vsl'),resto=document.getElementById('resto');
   var robo=navigator.webdriver||/bot|crawler|spider|crawling|headless|lighthouse|facebookexternalhit|facebot|meta-externalagent|meta-externalfetcher|preview|prerender/i.test(navigator.userAgent||'');
   var visto=false;try{visto=localStorage.getItem('lck_vsl_clara')==='1';}catch(e){}
-  function libera(){if(!resto.hidden)return;resto.hidden=false;
-    btn.disabled=false;btn.textContent='Continua aqui embaixo ↓';hint.textContent='';
-    btn.onclick=function(){resto.scrollIntoView({behavior:'smooth'});};
+  var comecou=false;
+  function libera(){if(!resto.hidden)return;resto.hidden=false;hint.textContent='';seta.classList.add('ok');
     try{localStorage.setItem('lck_vsl_clara','1');}catch(e){}}
   function toca(){v.muted=false;var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;v.play().catch(function(){});});}
-  function alterna(){if(v.paused)toca();else v.pause();}
-  box.addEventListener('click',alterna);
-  btn.addEventListener('click',function(){if(resto.hidden)alterna();});
-  v.addEventListener('play',function(){sec.classList.add('tocando');if(resto.hidden){btn.textContent='❚❚ Pausar';hint.textContent='O restante da página aparece quando o vídeo terminar';}});
-  v.addEventListener('pause',function(){sec.classList.remove('tocando');if(resto.hidden&&!v.ended){btn.textContent='▶ Continuar assistindo';}});
-  v.addEventListener('timeupdate',function(){if(v.duration)bar.style.width=(v.currentTime/v.duration*100)+'%';});
-  v.addEventListener('ended',function(){sec.classList.remove('tocando');bar.style.width='100%';libera();});
+  box.addEventListener('click',function(){if(!comecou||v.ended){comecou=true;toca();}});
+  /* se algo pausar no meio (aba em segundo plano, sistema), retoma assim que der */
+  v.addEventListener('pause',function(){if(comecou&&!v.ended&&!document.hidden)toca();});
+  document.addEventListener('visibilitychange',function(){if(!document.hidden&&comecou&&v.paused&&!v.ended)toca();});
+  v.addEventListener('play',function(){sec.classList.add('tocando');});
+  v.addEventListener('ended',function(){sec.classList.remove('tocando');libera();});
   v.addEventListener('error',libera);
+  seta.addEventListener('click',function(e){e.preventDefault();if(!resto.hidden)resto.scrollIntoView({behavior:'smooth'});});
   if(robo||visto)libera();
 })();
 </script>
