@@ -202,7 +202,8 @@ window.addEventListener('load',function(){
 /* /video/: primeira dobra é a mini VSL da Clara; o resto da página só aparece quando o vídeo termina */
 .vsl{background:var(--creme2);padding:28px 0 48px;text-align:center}
 .vsl .eyebrow{display:inline-block;margin-bottom:14px}
-.vsl h1{max-width:760px;margin:0 auto 20px}
+.vsl h1{max-width:760px;margin:0 auto 10px}
+.vsl-sub{max-width:560px;margin:0 auto 22px;font-size:clamp(17px,2.2vw,21px);line-height:1.4;opacity:.85}
 .vsl-box{position:relative;width:min(340px,82vw,max(200px,calc((100svh - 370px)*.482)));margin:0 auto;cursor:pointer}
 .vsl-box video{display:block;width:100%;aspect-ratio:602/1248;border-radius:13.5% / 6.5%;clip-path:inset(0 round 13.5% / 6.5%);box-shadow:0 40px 70px #0000002e;background:transparent}
 .vsl-play{position:absolute;inset:auto 0 18% 0;display:flex;align-items:center;justify-content:center;transition:opacity .3s}
@@ -222,7 +223,8 @@ window.addEventListener('load',function(){
 <!-- 01 VSL DA CLARA -->
 <section class="vsl" id="vsl"><div class="wrap">
   <span class="eyebrow">Caixa Livre</span>
-  <h1>Em apenas <em>30 minutos</em> você tem um diagnóstico completo e um plano de ação para a sua vida financeira.</h1>
+  <h1>Copiar. Colar. <em>Pronto.</em></h1>
+  <p class="vsl-sub">Uma solução simples para sua vida financeira na palma da sua mão.</p>
   <div class="vsl-box" id="vslBox">
     <video id="vslVideo" src="/assets/video-clara-narrado.mp4" poster="/assets/video-poster.webp" width="602" height="1248" playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-label="Clara, a assistente do Caixa Livre, mostrando como analisa os gastos do mês"></video>
     <div class="vsl-play" aria-hidden="true"><span></span></div>
