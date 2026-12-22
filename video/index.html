@@ -1,0 +1,417 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caixa Livre · Diagnóstico financeiro com IA em 30 minutos</title>
+<meta name="description" content="O Caixa Livre é a ferramenta com inteligência artificial que te mostra exatamente como guardar mais dinheiro. Em 30 minutos você tem um diagnóstico completo e um plano de ação.">
+<meta name="theme-color" content="#2b331f">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Caixa Livre · Diagnóstico financeiro com IA em 30 minutos">
+<meta property="og:description" content="A ferramenta com inteligência artificial que te mostra exatamente como guardar mais dinheiro.">
+<link rel="canonical" href="https://caixa.leticiakratka.com.br/video/">
+<meta property="og:url" content="https://caixa.leticiakratka.com.br/video/">
+<meta property="og:image" content="https://caixa.leticiakratka.com.br/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="/assets/video-poster.webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&amp;family=Manrope:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&amp;family=Manrope:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&amp;family=Manrope:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"></noscript>
+<link rel="stylesheet" href="/base.css">
+<style>
+section{padding:96px 0}
+h2.big{font-size:clamp(30px,4vw,44px);text-align:center;max-width:820px;margin:0 auto 56px}
+.pend{display:flex;align-items:center;justify-content:center;text-align:center;min-height:240px;border:2px dashed var(--gold);border-radius:16px;background:repeating-linear-gradient(45deg,#fff,#fff 10px,#f7f1e6 10px,#f7f1e6 20px);font-family:var(--mono);font-size:12px;color:var(--gold3);padding:20px}
+.on-dark .pend{background:#ffffff0d;color:var(--gold2)}
+
+/* 01 hero (teste: estrutura do esboço 4, em verde escuro) */
+.hero{position:relative;overflow:hidden;background:var(--salvia2);color:var(--creme);text-align:center;padding:64px 0 80px}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 0,#3d4a30 0,transparent 70%);pointer-events:none}
+.hero .col{position:relative;max-width:720px;margin:0 auto;padding:0 22px}
+.hero .eyebrow{color:var(--gold2)}
+.hero h1{font-size:clamp(34px,6vw,56px);margin:16px 0;color:var(--creme)}
+.hero h1 em{color:var(--gold2)}
+.hero .sub{font-size:clamp(19px,2.2vw,23px);line-height:1.5;color:var(--creme);max-width:640px;margin:26px auto 0;padding:18px 26px;border-left:3px solid var(--gold2);background:#ffffff0d;border-radius:0 14px 14px 0;text-align:left}
+.hero .sub b{color:var(--gold2);font-weight:700}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:38px 0 32px}
+.trio img{width:100%;border-radius:12px;box-shadow:0 20px 40px #0007;aspect-ratio:3/4;object-fit:cover;object-position:top;background:#fff}
+.trio img:nth-child(2){transform:translateY(-14px)}
+.hero .btn{background:var(--gold2);box-shadow:0 14px 34px #0006}
+.badges3{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+.badges3 span{font-family:var(--mono);font-size:11px;letter-spacing:.12em;border:1px solid #d4b07266;color:var(--gold2);border-radius:999px;padding:7px 14px}
+
+/* 02 depoimentos: usa .dep do base.css */
+.francisco{max-width:640px;margin:10px auto 0;text-align:center;font-family:var(--serif);font-size:20px;font-style:italic;color:#3a4232}
+.francisco small{display:block;font-family:var(--mono);font-style:normal;font-size:12px;letter-spacing:.1em;margin-top:8px;color:var(--gold3)}
+
+/* 03 passo a passo */
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:10px}
+.passo{background:#fff;border-radius:20px;padding:28px;box-shadow:0 10px 30px #0001;display:flex;flex-direction:column}
+.passo .n{width:44px;height:44px;border-radius:50%;background:var(--salvia2);color:var(--gold2);font-family:var(--serif);font-size:22px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.passo p{font-size:19px;font-weight:600;line-height:1.4}
+.passo .pend{margin-top:18px;min-height:180px}
+.passo img{margin-top:18px}
+.player{position:relative;margin-top:18px;border-radius:14px;overflow:hidden;background:#111;box-shadow:0 14px 30px #0003;aspect-ratio:16/10}
+.player img{width:100%;height:100%;object-fit:cover;object-position:top;opacity:.55;margin:0!important;min-height:0!important}
+.player .tt{position:absolute;left:14px;top:12px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--gold2)}
+.player .tt b{display:block;font-family:var(--serif);font-weight:400;font-size:17px;letter-spacing:0;color:#fff;margin-top:2px}
+.player .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:var(--gold2);box-shadow:0 10px 30px #0008;display:flex;align-items:center;justify-content:center}
+.player .play:after{content:"";border-left:20px solid var(--ink);border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+.player .bar{position:absolute;left:14px;right:14px;bottom:14px;display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10px;color:#ddd}
+.player .bar i{flex:1;height:4px;border-radius:4px;background:#ffffff33;position:relative}
+.player .bar i:before{content:"";position:absolute;left:0;top:0;bottom:0;width:28%;border-radius:4px;background:var(--gold2)}
+.passo img.clara{background:#000;border-radius:14px;max-height:340px;width:100%;object-fit:contain}
+.passo.destaque{grid-column:span 1;border:2px solid var(--red)}
+
+/* 03b vídeo na prática */
+.pratica{position:relative;background:var(--creme2);padding-top:0;overflow:hidden}
+.pratica:before,.pratica:after{content:"✦";position:absolute;color:var(--gold);opacity:.35;font-size:44px;line-height:1}
+.pratica:before{left:6%;top:10px}.pratica:after{right:7%;bottom:40px}
+.pr-grid{display:grid;grid-template-columns:auto 1fr;gap:90px;align-items:center;margin-top:40px}
+.pratica video{display:block;width:340px;aspect-ratio:602/1248;border-radius:13.5% / 6.5%;background:transparent;box-shadow:0 40px 70px #0000002e;clip-path:inset(0 round 13.5% / 6.5%)}
+.pr-vid{display:flex;flex-direction:column;align-items:center;gap:28px}
+.pr-vid .btn{text-align:center}
+.pr-tag{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.pr-tag:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px #b8924a26}
+.pr-txt h3{font-size:clamp(40px,5vw,64px);margin:18px 0 20px}
+.pr-txt p{font-size:19px;color:var(--muted);max-width:520px;line-height:1.7}
+
+/* 04 objeção */
+.obj{max-width:760px;margin:0 auto}
+.obj .item{display:grid;grid-template-columns:40px 1fr;gap:16px;align-items:start;padding:20px 0;border-bottom:1px solid #ffffff1a}
+.obj .x{width:30px;height:30px;border-radius:50%;background:#d98b92;color:var(--salvia2);font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.obj .item b{color:var(--creme)}
+.obj .item span{opacity:.85}
+.obj .fecha{position:relative;margin-top:56px;background:var(--creme);color:var(--ink);border-radius:24px;padding:48px 40px 40px;box-shadow:0 30px 60px #0004}
+.obj .fecha .ok{position:absolute;top:-24px;left:40px;width:48px;height:48px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px var(--salvia2)}
+.obj .fecha .f1 em{color:var(--gold3)}
+.obj .fecha .f1{font-family:var(--serif);font-size:clamp(28px,3.6vw,38px);line-height:1.15;margin-bottom:14px}
+.obj .fecha .f2{font-size:19px;line-height:1.6;color:var(--muted);max-width:620px}
+.obj .fecha mark{background:linear-gradient(transparent 58%,#d4b07270 58%);color:var(--ink);font-weight:700;padding:0 2px}
+.obj .fecha .f3{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px;padding-top:26px;border-top:1px solid #0000001a}
+.obj .fecha .f3 span{position:relative;background:#fff;border-radius:14px;padding:16px 18px 16px 48px;font-weight:600;font-size:16px;line-height:1.45}
+.obj .fecha .f3 span:before{content:"✓";position:absolute;left:16px;top:15px;width:22px;height:22px;border-radius:50%;background:#3f7d4a1f;color:var(--green);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+
+/* 05 plano da Clara */
+.plano .texto{max-width:760px;margin:0 auto;text-align:center;font-family:var(--serif);font-size:26px;line-height:1.35}
+.plano .pair{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:46px auto 0;max-width:860px;align-items:start}
+.plano .pair .cl{width:100%;max-width:400px;margin:0 auto;background:#fff;border-radius:20px;padding:18px;box-shadow:0 24px 50px #0002}
+.arrow{text-align:center;font-size:46px;color:var(--gold);margin:22px 0}
+.plano .eloisa{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;max-width:820px;margin:0 auto}
+.plano .eloisa img{border-radius:14px;box-shadow:0 18px 40px #0002;max-height:420px;object-fit:contain;background:#fff;margin:0 auto}
+.plano .eloisa p{font-family:var(--serif);font-size:28px;line-height:1.3}
+
+/* 06 conquista + 07 semanal (sequência) */
+.conq{background:var(--salvia2);color:var(--creme);text-align:center;padding:120px 0 60px}
+.conq p{font-family:var(--serif);font-size:clamp(24px,3vw,32px);line-height:1.4;max-width:820px;margin:0 auto 34px}
+.conq .ombros{font-size:clamp(32px,4.4vw,50px);color:var(--gold2);font-style:italic}
+.semana{background:var(--salvia2);color:var(--creme);text-align:center;padding:30px 0 120px}
+.semana .card{max-width:760px;margin:0 auto;border:1px solid #ffffff26;border-radius:24px;padding:40px 30px}
+.semana .card p{font-family:var(--serif);font-size:clamp(22px,2.6vw,28px);line-height:1.4}
+.semana .card{max-width:1040px}
+.semana .cv-pair{display:grid;grid-template-columns:1fr;max-width:760px;margin-left:auto;margin-right:auto;gap:20px;align-items:center;margin-top:30px}
+.semana .cv{display:block;width:100%;margin:0;border-radius:14px;background:#fff;padding:10px;box-shadow:0 30px 60px #0006}
+.semana .verde{display:inline-block;margin-top:22px;background:var(--green);color:#fff;font-family:var(--mono);font-size:13px;letter-spacing:.1em;border-radius:999px;padding:10px 20px}
+
+/* 08 pra quem é */
+.quem{text-align:center;background:var(--creme2)}
+.quem .rot{font-family:var(--mono);font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold3)}
+.quem h2{font-size:clamp(30px,4vw,42px);margin:14px 0 40px}
+.quem .qs{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;max-width:1000px;margin:0 auto}
+.quem .q{background:#fff;border-radius:22px;padding:34px 20px 30px;display:flex;flex-direction:column;align-items:center;gap:18px;box-shadow:0 1px 0 #0000000d,0 14px 34px #00000010;transition:.25s}
+.quem .q:hover{transform:translateY(-4px);box-shadow:0 22px 44px #00000018}
+.quem .q .i{width:64px;height:64px;border-radius:50%;background:var(--salvia2);color:var(--gold2);display:flex;align-items:center;justify-content:center}
+.quem .q svg{width:30px;height:30px}
+.quem .q b{font-family:var(--serif);font-weight:400;font-size:clamp(20px,2.2vw,26px);line-height:1.15}
+
+/* 09 recapitulando */
+.recap .rot{font-family:var(--mono);font-size:13px;letter-spacing:.16em;color:var(--gold2);display:block;text-align:center}
+.recap .offer ul li.bonus:before{content:"★ "}
+.recap .acesso{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--gold3);margin-bottom:8px}
+.selos{display:grid;grid-template-columns:auto auto;justify-content:center;gap:10px 28px;margin-top:22px;font-size:15px;font-weight:600;color:var(--muted);text-align:left}
+.selos span{display:flex;align-items:center;gap:8px;white-space:nowrap}
+
+/* 10 duas opções */
+.opcoes .grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:920px;margin:0 auto}
+.opcoes .op{border-radius:22px;padding:34px}
+.opcoes .op1{background:#fff;opacity:.8}
+.opcoes .op2{background:var(--salvia2);color:var(--creme)}
+.opcoes .op b{font-family:var(--mono);font-size:12px;letter-spacing:.14em;display:block;margin-bottom:12px}
+.opcoes .op1 b{color:var(--red)}.opcoes .op2 b{color:var(--gold2)}
+.opcoes .op p{font-size:18px;line-height:1.55}
+.opcoes .sei{text-align:center;font-family:var(--serif);font-size:24px;max-width:700px;margin:40px auto 0}
+
+/* 11 garantia dupla */
+.gar{background:var(--creme2)}
+.gar .top{text-align:center}
+.gar .top .n{font-family:var(--serif);font-size:72px;color:var(--gold);line-height:1}
+.gar .top .n small{display:block;color:var(--gold3);font-family:var(--mono);font-size:12px;letter-spacing:.16em}
+.gar .grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:900px;margin:40px auto 0}
+.gar .g{background:#fff;border-radius:20px;padding:30px;font-size:18px;line-height:1.55;border-top:4px solid var(--gold)}
+.gar .g .d{font-family:var(--serif);font-size:40px;color:var(--salvia);display:block;line-height:1;margin-bottom:10px}
+
+/* 12 muito prazer */
+.bio .grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:54px;align-items:center}
+.bio img{border-radius:22px}
+.bio .ola{font-family:var(--mono);font-size:13px;letter-spacing:.14em;color:var(--gold3);text-transform:uppercase}
+.bio h2{font-size:clamp(36px,4.4vw,52px);margin:6px 0 4px}
+.bio .cri{font-style:italic;color:var(--gold3);margin-bottom:22px}
+.bio p{margin-bottom:14px}
+
+/* rodapé */
+footer{background:var(--ink);color:#f6f1e8b3;padding:34px 0 28px;font-size:12px;line-height:1.5;text-align:center}
+footer .logo{font-family:var(--serif);letter-spacing:.3em;color:var(--creme);margin-bottom:12px;font-size:13px}
+footer p{max-width:680px;margin:0 auto 8px}
+@media(max-width:820px){footer{padding:24px 0 20px;font-size:11px}footer .logo{font-size:12px;margin-bottom:8px}footer p{margin-bottom:6px}}
+footer a{color:var(--gold2)}
+
+@media(max-width:820px){.quem .qs{grid-template-columns:1fr 1fr;gap:12px}.quem .q{padding:26px 12px}
+.semana .cv-pair{grid-template-columns:1fr}
+.obj .fecha{padding:44px 22px 24px}.obj .fecha .f3{grid-template-columns:1fr}
+.pr-grid{grid-template-columns:1fr;gap:36px}.pratica video{width:100%;max-width:340px;margin:0 auto}.pr-txt{text-align:center}.pr-txt p{margin:0 auto}
+.hero{padding:40px 0 56px}.hero h1{font-size:32px}.trio{gap:8px}}
+@media(max-width:820px){
+  .hero{padding:32px 0 64px}
+  .hero .brand{margin-bottom:36px;text-align:center}
+  .hero .grid{gap:40px}
+  .hero h1{font-size:34px}
+  .hero .sub{font-size:17px}
+  .hero .cta{align-items:stretch;text-align:center}
+  .hero .visual:before{display:none}
+  .hero .grid,.passos,.plano .pair,.plano .eloisa,.opcoes .grid,.gar .grid,.bio .grid{grid-template-columns:1fr}
+  section{padding:70px 0}
+}
+@keyframes pulsar{0%,100%{transform:scale(1);box-shadow:0 10px 24px #b8924a40}50%{transform:scale(1.03);box-shadow:0 14px 34px #b8924a70}}
+.btn{text-transform:uppercase;letter-spacing:.06em;font-size:15px;line-height:1.3;padding:17px 32px;max-width:100%;text-align:center}
+@media(max-width:820px){.btn{font-size:13px;letter-spacing:.04em;padding:14px 22px}.offer{padding:32px 16px}.selos{grid-template-columns:auto auto;gap:10px 14px;font-size:12px}.selos span{gap:5px}}
+.btn{animation:pulsar 2.4s ease-in-out infinite}
+.btn:hover{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.btn{animation:none}}
+</style>
+<script>
+/* GTM-N9GCCZSW (infoproduto), igual a página no ar: sobe só depois do load (não disputa o LCP),
+   não roda pra robô e só roda no domínio de produção, então teste local não suja os dados. */
+window.addEventListener('load',function(){
+  if(!/(^|\.)leticiakratka\.com\.br$/.test(location.hostname))return;
+  if(navigator.webdriver||/bot|crawler|spider|crawling|headless|lighthouse|facebookexternalhit|facebot|meta-externalagent|meta-externalfetcher|preview|prerender/i.test(navigator.userAgent||''))return;
+  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-N9GCCZSW');
+});
+</script>
+<!-- Rastreador do sistema de gestão: entra quando esta página for cadastrada no painel (data-page próprio, não usar o da raiz) -->
+<style>
+/* /video/: primeira dobra é a mini VSL da Clara; o resto da página só aparece quando o vídeo termina */
+.vsl{background:var(--creme2);padding:28px 0 48px;text-align:center}
+.vsl .eyebrow{display:inline-block;margin-bottom:14px}
+.vsl h1{max-width:760px;margin:0 auto 20px}
+.vsl-box{position:relative;width:min(340px,82vw,max(230px,calc((100svh - 300px)*.482)));margin:0 auto;cursor:pointer}
+.vsl-box video{display:block;width:100%;aspect-ratio:602/1248;border-radius:13.5% / 6.5%;clip-path:inset(0 round 13.5% / 6.5%);box-shadow:0 40px 70px #0000002e;background:transparent}
+.vsl-play{position:absolute;inset:auto 0 18% 0;display:flex;align-items:center;justify-content:center;transition:opacity .3s}
+.vsl-play span{width:84px;height:84px;border-radius:50%;background:#ffffffe6;box-shadow:0 10px 30px #0000004d;display:flex;align-items:center;justify-content:center}
+.vsl-play span:before{content:"";border-left:26px solid var(--verde,#2b331f);border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:7px}
+.vsl.tocando .vsl-play{opacity:0;pointer-events:none}
+.vsl-bar{width:min(340px,82vw);height:4px;margin:18px auto 0;background:#00000014;border-radius:4px;overflow:hidden}
+.vsl-bar i{display:block;height:100%;width:0;background:var(--gold,#c9a227);transition:width .25s linear}
+.vsl .btn{margin-top:22px}
+.vsl .btn[disabled]{opacity:.6;animation:none;cursor:default}
+.vsl-hint{font-size:13px;opacity:.7;margin-top:10px}
+#resto[hidden]{display:none}
+@media(max-width:820px){.vsl{padding:28px 0 40px}.vsl h1{margin-bottom:20px}}
+</style>
+</head><body>
+
+<!-- 01 VSL DA CLARA -->
+<section class="vsl" id="vsl"><div class="wrap">
+  <span class="eyebrow">Caixa Livre</span>
+  <h1>Em apenas <em>30 minutos</em> você tem um diagnóstico completo e um plano de ação para a sua vida financeira.</h1>
+  <div class="vsl-box" id="vslBox">
+    <video id="vslVideo" src="/assets/video-clara-narrado.mp4" poster="/assets/video-poster.webp" width="602" height="1248" playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-label="Clara, a assistente do Caixa Livre, mostrando como analisa os gastos do mês"></video>
+    <div class="vsl-play" aria-hidden="true"><span></span></div>
+  </div>
+  <div class="vsl-bar"><i id="vslBar"></i></div>
+  <button class="btn" id="vslBtn" type="button">▶ Assistir o vídeo com som</button>
+  <p class="vsl-hint" id="vslHint">Menos de 1 minuto. Liga o som 🔊</p>
+</div></section>
+
+<div id="resto" hidden>
+<!-- 02 DEPOIMENTOS -->
+<section><div class="wrap">
+  <h2 class="big">Olha o que acontece quando a pessoa finalmente <em>enxerga</em> pra onde o dinheiro está indo</h2>
+  <div class="dep"><img src="/assets/dep/jhenifer-560.webp" width="560" height="330" loading="lazy" decoding="async" alt="Mensagem da Jhenifer contando quanto conseguiu guardar"><p class="note"><span class="num">De R$1 mil pra R$21 mil guardados</span>Ela não conseguia juntar quase nada. Depois que enxergou os números, passou a guardar 30% da renda e a segurar o dinheiro até o último dia do mês.<small>Jhenifer</small></p></div>
+  <div class="dep"><img src="/assets/dep/gabriela-640.webp" width="640" height="731" loading="lazy" decoding="async" alt="Mensagem da Gabriela sobre os gastos desnecessários"><p class="note"><span class="num" style="font-size:30px">"Percebi que eu estava gastando muito com coisas desnecessárias"</span>Ela descobriu isso já preenchendo a planilha. Agora o foco é montar uma reserva de emergência maior por causa da renda variável.<small>Gabriela</small></p></div>
+  <div class="dep"><img src="/assets/dep/andressa.webp" width="575" height="620" loading="lazy" decoding="async" alt="Mensagem da Andressa sobre os R$2 mil economizados"><p class="note"><span class="num">R$2 mil economizados em 1 mês</span>"Sou super resistente com dinheiro. Nunca sobra nada." No primeiro mês já economizou 2 mil e guardou todo o extra que ganhou.<small>Andressa</small></p></div>
+  <p class="francisco">"Me deu mais clareza e maior controle do dinheiro! Saber com que estou gastando e quanto."<small>FRANCISCO</small></p>
+  <div class="cta"><a class="btn" href="#oferta">Quero ver o dinheiro sobrando</a></div>
+</div></section>
+
+<!-- 03 PASSO A PASSO -->
+<section style="background:var(--creme2)"><div class="wrap">
+  <h2 class="big">Já tenha o seu primeiro diagnóstico em apenas <em>30 minutos</em>, com um passo a passo super simples:</h2>
+  <div class="passos">
+    <div class="passo"><span class="n">1</span><p>Acesse o Caixa Livre.</p><img class="shot" src="/assets/passo1-aula.webp" srcset="/assets/passo1-aula-500.webp 500w, /assets/passo1-aula.webp 1000w" sizes="(max-width:820px) 90vw, 330px" width="1000" height="625" loading="lazy" decoding="async" alt="Aula do Caixa Livre na área de membros"></div>
+    <div class="passo"><span class="n">2</span><p>Lance o extrato do seu banco.</p><img class="shot" src="/assets/aba-saidas-1000.webp" srcset="/assets/aba-saidas-500.webp 500w, /assets/aba-saidas-1000.webp 1000w" sizes="(max-width:820px) 90vw, 330px" width="1000" height="620" loading="lazy" decoding="async" alt="Extrato do banco lançado na planilha"></div>
+    <div class="passo"><span class="n">3</span><p>A nossa IA, a Clara, te mostra exatamente os seus gargalos ocultos.</p><img class="shot" src="/assets/passo3-clara.webp" srcset="/assets/passo3-clara-500.webp 500w, /assets/passo3-clara.webp 1000w" sizes="(max-width:820px) 90vw, 330px" width="1000" height="625" loading="lazy" decoding="async" alt="Tela de apresentação da Clara: Oi, sou Clara"></div>
+  </div>
+</div></section>
+
+<!-- 04 OBJEÇÃO -->
+<section class="on-dark"><div class="wrap">
+  <h2 class="big">Talvez você já tenha tentado:</h2>
+  <div class="obj">
+    <div class="item"><span class="x">✕</span><div><b>Caderninho</b>, <span>mas esquecia de anotar todos os dias. É 100% manual e não dá pra visualizar períodos longos.</span></div></div>
+    <div class="item"><span class="x">✕</span><div><b>Planilhas gratuitas</b>, <span>mas desistiu porque também tinha que digitar gasto por gasto todos os dias.</span></div></div>
+    <div class="item"><span class="x">✕</span><div><b>Aplicativo de finanças</b>: <span>pagou uma mensalidade baratinha todo mês, até usava, mas só servia pra colocar gastos.</span></div></div>
+    <div class="fecha">
+      <span class="ok">✓</span>
+      <p class="f1">Aqui, com o <em>Caixa Livre</em>, tudo é automático</p>
+      <p class="f2">e, além disso, te mostramos o seu <mark>Diagnóstico Financeiro</mark>, com as decisões inteligentes para a sua vida.</p>
+      <div class="f3"><span>Você controla os seus gastos</span><span>e sabe o que tem que fazer para guardar mais dinheiro.</span></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 05 PLANO DE AÇÃO DA CLARA -->
+<section class="plano"><div class="wrap">
+  <p class="texto">Várias planilhas e apps te deixariam tomar essa decisão por conta própria... mas, no Caixa Livre, uma vez que você entende os seus gastos, <em>a Clara IA te mostra um plano de ação personalizado</em> para fazer os ajustes na sua vida financeira sem mudar o seu padrão de vida.</p>
+  <div class="pair">
+    <img class="cl" src="/assets/clara-sugestao-1.webp" width="540" height="680" loading="lazy" decoding="async" alt="Clara mostrando onde o dinheiro estourou">
+    <img class="cl" src="/assets/clara-sugestao-2.webp" width="540" height="640" loading="lazy" decoding="async" alt="Clara mostrando os próximos passos">
+  </div>
+  <div class="arrow">↓</div>
+  <div class="eloisa"><img src="/assets/dep/eloisa-640.webp" width="640" height="1119" loading="lazy" decoding="async" alt="Mensagem da Eloisa contando que sobraram R$3 mil no mês"><p>Foi exatamente assim que a Eloisa conseguiu fazer sobrar <em>R$3 mil</em> no primeiro mês.</p></div>
+  <div style="text-align:center;margin-top:50px"><a class="btn" href="#oferta">Quero ver o dinheiro sobrando</a></div>
+</div></section>
+
+<!-- 06 CONQUISTA -->
+<section class="conq"><div class="wrap">
+  <p>Com o Caixa Livre, você para de chegar todo dia 20 no vermelho, de gastar com o que é desnecessário, de viver com a preocupação de faltar dinheiro... e começa a ver dinheiro sobrando todos os meses na conta.</p>
+  <p class="ombros">Você vai ter a sensação de que o mundo saiu dos seus ombros.</p>
+  <p style="margin-bottom:0">E tudo isso vivendo a sua vida, sem cortar tudo o que você gosta.</p>
+</div></section>
+
+<!-- 07 ROTINA SEMANAL (continuação da 06) -->
+<section class="semana"><div class="wrap">
+  <div class="card">
+    <p>E depois você vai refazer isso 1 vez por semana e enxergar o seu Caixa Livre verde, com dinheiro sobrando.</p>
+    <div class="cv-pair"><img class="cv" src="/assets/clara-fechamento.webp" width="1000" height="625" loading="lazy" decoding="async" alt="Clara mostrando o Caixa Livre do mês"></div>
+  </div>
+</div></section>
+
+<!-- 08 PRA QUEM É -->
+<section class="quem"><div class="wrap">
+  <span class="rot">Pra quem é</span>
+  <h2>O Caixa Livre serve para</h2>
+  <div class="qs"><div class="q"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16v11H4z"/><path d="M9 8V5h6v3"/><path d="M4 13h16"/></svg></span><b>CLT</b></div><div class="q"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V9l6-4v15"/><path d="M9 20V11h12v9"/><path d="M13 14h1M17 14h1M13 17h1M17 17h1"/></svg></span><b>Empresário</b></div><div class="q"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5"/><path d="M5 9v9M9.5 9v9M14.5 9v9M19 9v9"/><path d="M3 20h18"/></svg></span><b>Servidor público</b></div><div class="q"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="1.5"/><path d="M1.5 19h21"/><path d="M10 11h4"/></svg></span><b>Autônomo</b></div></div>
+</div></section>
+
+<!-- 09 RECAPITULANDO + PREÇO -->
+<section class="on-dark recap" id="oferta"><div class="wrap">
+  <span class="rot">RECAPITULANDO...</span>
+  <h2 class="big" style="margin-top:14px;margin-bottom:0">Veja tudo o que você vai receber no <em>Caixa Livre</em>:</h2>
+  <div class="offer">
+    <img src="/assets/mockup-640.webp" width="640" height="540" loading="lazy" decoding="async" alt="Planilha, Clara IA e aulas do Caixa Livre" style="margin:0 auto 6px;max-height:210px">
+    <ul>
+      <li>Planilha financeira automatizada</li>
+      <li>11 aulas com o passo a passo completo</li>
+      <li>Clara, sua consultora com IA</li>
+      <li>PDFs de apoio de cada aula</li>
+      <li class="bonus"><b>Bônus 1:</b> Checklist semanal de 30 minutos</li>
+      <li class="bonus"><b>Bônus 2:</b> Diagnóstico Caixa Livre com a Clara</li>
+    </ul>
+    <p class="acesso">ACESSO IMEDIATO</p>
+    <div class="price"><small>12x de</small> R$15,20</div>
+    <p class="avista">ou R$147 à vista</p>
+    <a class="btn" href="https://chk.eduzz.com/4rd6sd34" data-lck-checkout data-lck-button="Comprar na oferta">Quero Acessar o Caixa Livre</a>
+    <div class="selos"><span>🔒 Compra 100% segura</span><span>💳 Pix ou cartão</span><span>⚡ Acesso imediato</span><span>✅ Pagamento único</span></div>
+  </div>
+</div></section>
+
+<!-- 10 DUAS OPÇÕES -->
+<section class="opcoes"><div class="wrap">
+  <h2 class="big">Agora, você tem <em>duas opções</em>.</h2>
+  <div class="grid">
+    <div class="op op1"><b>OPÇÃO 1</b><p>Continuar chegando no dia 20 sem dinheiro, sem saber pra onde ele foi, tirando de novo da poupança pra fechar o mês, e daqui a um ano estar exatamente no mesmo lugar.</p></div>
+    <div class="op op2"><b>OPÇÃO 2</b><p>Investir R$147 e finalmente ter acesso ao diagnóstico financeiro da sua vida em apenas 30 minutos e conseguir sobrar dinheiro todo mês.</p></div>
+  </div>
+  <p class="sei">Eu sei, e você também sabe: a opção 2 é a mais inteligente e é a que você mais precisa.</p>
+  <div class="cta"><a class="btn" href="https://chk.eduzz.com/4rd6sd34" data-lck-checkout data-lck-button="Comprar nas duas opções">Garantir meu acesso agora</a></div>
+</div></section>
+
+<!-- 11 GARANTIA DUPLA -->
+<section class="gar"><div class="wrap">
+  <div class="top"><span class="n">2<small>GARANTIAS</small></span><h2 style="font-size:clamp(30px,4vw,44px);margin-top:16px">Garantia dupla <em>de resultados</em></h2></div>
+  <div class="grid">
+    <div class="g"><span class="d">7 dias</span><b>Se em 7 dias você achar complicado demais</b>, devolvo 100% do seu dinheiro.</div>
+    <div class="g"><span class="d">30 dias</span><b>Se em 30 dias você não identificar pelo menos R$300 em gastos desnecessários</b>, também devolvo seu investimento.</div>
+  </div>
+</div></section>
+
+<!-- 12 MUITO PRAZER -->
+<section class="bio"><div class="wrap grid">
+  <img src="/assets/leticia-640.webp" width="640" height="959" loading="lazy" decoding="async" alt="Leticia Kratka, criadora do Caixa Livre">
+  <div>
+    <span class="ola">Muito prazer! Meu nome é</span>
+    <h2>Leticia Kratka,</h2>
+    <p class="cri">a criadora do Caixa Livre.</p>
+    <p>Sou consultora financeira e passei os últimos anos sentando com mais de 500 pessoas pra organizar a vida financeira de perto, uma a uma.</p>
+    <p>Eu esperava encontrar gente que ganhava pouco. Encontrei o contrário: gente com uma renda que qualquer um acharia ótima, trabalhando muito, e com nada guardado. Quase todas me disseram a mesma frase: "eu não tinha noção".</p>
+    <p>Peguei o mesmo sistema que aplico sentada do lado da pessoa e transformei em algo que você consegue seguir por conta própria, no seu ritmo. Agora chegou a sua vez de copiar e ver o dinheiro sobrar todo mês.</p>
+  </div>
+</div></section>
+
+</div><!-- /resto -->
+<noscript><style>#resto{display:block!important}</style></noscript>
+
+<!-- RODAPÉ -->
+<footer><div class="wrap">
+  <div class="logo">CAIXA LIVRE</div>
+  <p>Este site não é afiliado ao Facebook ou a qualquer entidade do Facebook. Depois que você sair do Facebook, a responsabilidade não é deles e sim do nosso site. A compra desse material não garante nenhum tipo de resultado. Fazemos todos os esforços para indicar claramente e mostrar todas as provas do produto e usamos resultados reais de alunos.</p>
+  <p>LK APOIO ADMINISTRATIVO | CNPJ: 42.091.414/0001-13<br>Copyright © 2026 Todos os Direitos Reservados.</p>
+  <p><a href="https://privacidade.leticiakratka.com.br/" target="_blank" rel="noopener">Política de Privacidade</a></p>
+</div></footer>
+<script>
+/* UTMs e rastreio até o checkout da Eduzz: mesma lógica da página no ar (lck-v4).
+   utm_term vira o veículo versao~sid~fbp~fbc que o Worker da CAPI lê na venda. */
+(function(){
+  var CHAVES=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'],dados={};
+  try{var q=new URLSearchParams(location.search),daUrl={},achou=false;
+    CHAVES.forEach(function(k){var v=q.get(k);if(v){daUrl[k]=v.slice(0,200);achou=true;}});
+    if(achou){localStorage.setItem('lck_rastreio',JSON.stringify(daUrl));dados=daUrl;}
+    else{dados=JSON.parse(localStorage.getItem('lck_rastreio')||'{}');}}catch(e){dados={};}
+  function cookie(n){try{var m=document.cookie.match('(^|; )'+n+'=([^;]*)');return m?decodeURIComponent(m[2]):'';}catch(e){return'';}}
+  function sid(){try{var s=localStorage.getItem('lck_sid');if(!s){s=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);localStorage.setItem('lck_sid',s);}return s;}catch(e){return'';}}
+  function fbc(){var c=cookie('_fbc');if(c)return c;return dados.fbclid?'fb.1.'+Date.now()+'.'+dados.fbclid:'';}
+  function query(){var p=[];['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){if(dados[k])p.push(k+'='+encodeURIComponent(dados[k]));});
+    var versao='';try{versao=(window.LCK&&window.LCK.versao)||'';}catch(e){}
+    versao=versao||'cxl3'; /* sem teste A/B ativo, a venda sai marcada como cxl3 */
+    p.push('utm_term='+encodeURIComponent(versao+'~'+sid()+'~'+cookie('_fbp')+'~'+fbc()));return p.join('&');}
+  var links=document.querySelectorAll('a[href*="chk.eduzz.com"]');
+  links.forEach(function(a){a.setAttribute('data-checkout-base',a.getAttribute('href'));});
+  function aplica(){var qs=query();links.forEach(function(a){var b=a.getAttribute('data-checkout-base');a.href=b+(b.indexOf('?')===-1?'?':'&')+qs;});}
+  aplica();setTimeout(aplica,2500);links.forEach(function(a){a.addEventListener('click',aplica,true);});
+})();
+/* Âncoras rolam sem mudar a URL: mudar o hash dispara gtm.historyChange e o Pixel conta PageView falso. */
+document.querySelectorAll('a[href^="#"]').forEach(function(l){l.addEventListener('click',function(e){var a=document.getElementById(this.getAttribute('href').slice(1));if(!a)return;e.preventDefault();a.scrollIntoView({behavior:'smooth'});});});
+/* VSL: o resto da página só aparece quando o vídeo termina.
+   Robô, quem já assistiu antes (localStorage) ou vídeo com erro vê tudo direto. */
+(function(){
+  var v=document.getElementById('vslVideo'),box=document.getElementById('vslBox'),btn=document.getElementById('vslBtn'),
+      bar=document.getElementById('vslBar'),hint=document.getElementById('vslHint'),sec=document.getElementById('vsl'),resto=document.getElementById('resto');
+  var robo=navigator.webdriver||/bot|crawler|spider|crawling|headless|lighthouse|facebookexternalhit|facebot|meta-externalagent|meta-externalfetcher|preview|prerender/i.test(navigator.userAgent||'');
+  var visto=false;try{visto=localStorage.getItem('lck_vsl_clara')==='1';}catch(e){}
+  function libera(){if(!resto.hidden)return;resto.hidden=false;
+    btn.disabled=false;btn.textContent='Continua aqui embaixo ↓';hint.textContent='';
+    btn.onclick=function(){resto.scrollIntoView({behavior:'smooth'});};
+    try{localStorage.setItem('lck_vsl_clara','1');}catch(e){}}
+  function toca(){v.muted=false;var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;v.play().catch(function(){});});}
+  function alterna(){if(v.paused)toca();else v.pause();}
+  box.addEventListener('click',alterna);
+  btn.addEventListener('click',function(){if(resto.hidden)alterna();});
+  v.addEventListener('play',function(){sec.classList.add('tocando');if(resto.hidden){btn.textContent='❚❚ Pausar';hint.textContent='O restante da página aparece quando o vídeo terminar';}});
+  v.addEventListener('pause',function(){sec.classList.remove('tocando');if(resto.hidden&&!v.ended){btn.textContent='▶ Continuar assistindo';}});
+  v.addEventListener('timeupdate',function(){if(v.duration)bar.style.width=(v.currentTime/v.duration*100)+'%';});
+  v.addEventListener('ended',function(){sec.classList.remove('tocando');bar.style.width='100%';libera();});
+  v.addEventListener('error',libera);
+  if(robo||visto)libera();
+})();
+</script>
+</body></html>
